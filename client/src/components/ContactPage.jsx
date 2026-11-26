@@ -1,32 +1,39 @@
-/*
-    Author: Darryn Long
-    Date: 09/27/2026
-    Contact Page
-*/
+// ContactPage.jsx - contact page with contact details and a form that saves messages to the database
+// Author: Darryn
+// Centennial College - Fall 2026
 
+//=============================================================
+//                          IMPORTS
+//=============================================================
+
+// import the state hook, the shared page heading & the API helper
 import { useState } from "react";
 import PageIntro from "./PageIntro";
+import { apiRequest } from "../AuthContext";
 
+
+//=============================================================
+//                         COMPONENT
+//=============================================================
+
+// starting values for the contact form
+const emptyForm = { firstname: "", lastname: "", email: "", phone: "", message: "" };
+
+// render the contact page
 export default function ContactPage() {
+  const [form, setForm] = useState(emptyForm);
   const [submissionStatus, setSubmissionStatus] = useState("idle");
 
+  // update the form field that changed
+  const handleChange = (event) => setForm({ ...form, [event.target.name]: event.target.value });
+
+  // send the message to the backend and show the result
   const handleSubmit = async (event) => {
     event.preventDefault();
-    const form = event.currentTarget;
     setSubmissionStatus("sending");
-
     try {
-      const response = await fetch("https://formspree.io/f/mwlpqryv", {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      });
-
-      if (!response.ok) {
-        throw new Error("Form submission failed");
-      }
-
-      form.reset();
+      await apiRequest("/api/contacts", "POST", form);
+      setForm(emptyForm);
       setSubmissionStatus("success");
     } catch {
       setSubmissionStatus("error");
@@ -49,15 +56,15 @@ export default function ContactPage() {
             </div>
           </aside>
         </div>
-        
+
         <form className="contact-form" onSubmit={handleSubmit}>
             <div className="form-row">
-                <label>First name<input name="firstName" required placeholder="Your First Name" /></label>
-                <label>Last name<input name="lastName" required placeholder="Your Last Name" /></label>
+                <label>First name<input name="firstname" value={form.firstname} onChange={handleChange} required placeholder="Your First Name" /></label>
+                <label>Last name<input name="lastname" value={form.lastname} onChange={handleChange} required placeholder="Your Last Name" /></label>
             </div>
-          <label>Email address<input name="email" type="email" required placeholder="yourEmail@example.com" /></label>
-          <label>Contact number<input name="phone" type="tel" placeholder="(000) 000-0000" /></label>
-          <label>Message<textarea name="message" required rows="5" placeholder="Tell me a little about your project..." /></label>
+          <label>Email address<input name="email" type="email" value={form.email} onChange={handleChange} required placeholder="yourEmail@example.com" /></label>
+          <label>Contact number<input name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="(000) 000-0000" /></label>
+          <label>Message<textarea name="message" value={form.message} onChange={handleChange} required rows="5" placeholder="Tell me a little about your project..." /></label>
           <button className="button button-dark" type="submit" disabled={submissionStatus === "sending"}>
             {submissionStatus === "sending" ? "Sending..." : "Send message"} <span>↗</span>
           </button>

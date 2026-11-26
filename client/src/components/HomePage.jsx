@@ -1,11 +1,20 @@
-/*
-    Author: Darryn Long
-    Date: 09/27/2026
-    Home Page
-*/
+// HomePage.jsx - home page with the hero section and mission statement
+// Author: Darryn
+// Centennial College - Fall 2026
 
-import { Link } from "react-router-dom"; 
+//=============================================================
+//                          IMPORTS
+//=============================================================
 
+// import the React Router link component
+import { Link } from "react-router-dom";
+
+
+//=============================================================
+//                         COMPONENT
+//=============================================================
+
+// render the home page
 export default function HomePage() {
   return (
     <>

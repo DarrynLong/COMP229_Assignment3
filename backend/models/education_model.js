@@ -12,7 +12,7 @@ const Schema = mongoose.Schema;
 
 
 //=============================================================
-//                         SCHEMA
+//                           SCHEMA
 //=============================================================
 
 // create a schema for the education collection
@@ -21,11 +21,11 @@ const educationSchema = new Schema({
         type: String,
         required: true
     },
-    firstname: {
+    place: {
         type: String,
         required: true
     },
-    lastname: {
+    credential: {
         type: String,
         required: true
     },
@@ -36,6 +36,10 @@ const educationSchema = new Schema({
     completion: {
         type: Date,
         required: true
+    },
+    current: {
+        type: Boolean,
+        default: false
     },
     description: {
         type: String,

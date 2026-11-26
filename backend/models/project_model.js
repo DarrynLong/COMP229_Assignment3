@@ -12,7 +12,7 @@ const Schema = mongoose.Schema;
 
 
 //=============================================================
-//                         SCHEMA
+//                           SCHEMA
 //=============================================================
 
 // create a schema for the project collection
@@ -37,9 +37,19 @@ const projectSchema = new Schema({
         type: Date,
         required: true
     },
+    current: {
+        type: Boolean,
+        default: false
+    },
     description: {
         type: String,
         required: true
+    },
+    type: {
+        type: String
+    },
+    image: {
+        type: String
     }
 }, {
     collection: 'projects'

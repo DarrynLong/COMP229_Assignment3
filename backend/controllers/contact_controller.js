@@ -6,7 +6,7 @@
 //                          IMPORTS
 //=============================================================
 
-// import the contact model
+// import the contact model & mongoose
 const Contact = require('../models/contact_model');
 const mongoose = require('mongoose');
 
@@ -15,7 +15,7 @@ const mongoose = require('mongoose');
 //                      REQUEST HANDLERS
 //=============================================================
 
-// GET all contacts
+// get all contacts, newest first
 const getAllContacts = async (req, res) => {
     try {
         const contacts = await Contact.find({}).sort({ createdAt: -1 });
@@ -38,7 +38,7 @@ const deleteAllContacts = async (req, res) => {
     }
 };
 
-// GET a single contact
+// get a single contact
 const getContact = async (req, res) => {
 
     // destructure the request params to get the contact id
@@ -65,12 +65,12 @@ const getContact = async (req, res) => {
 const createContact = async (req, res) => {
 
     // destructure the request body to get the contact details
-    const { firstname, lastname, email } = req.body;
+    const { firstname, lastname, email, phone, message } = req.body;
 
-    // create a new contact document in database
+    // create the new contact document in the database
     try {   
-        const newContact = await Contact.create({ firstname, lastname, email });
-        res.status(200).json(newContact);
+        const newContact = await Contact.create({ firstname, lastname, email, phone, message });
+        res.status(201).json(newContact);
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
@@ -110,7 +110,7 @@ const updateContact = async (req, res) => {
     }
 
     // find the contact by id and update it
-    const contact = await Contact.findOneAndUpdate({ _id: id }, { ...req.body }, { new: true });
+    const contact = await Contact.findOneAndUpdate({ _id: id }, { ...req.body }, { returnDocument: 'after', runValidators: true });
 
     // check if the contact exists
     if (!contact) {
@@ -120,6 +120,12 @@ const updateContact = async (req, res) => {
     res.status(200).json(contact);
 }
 
+
+//=============================================================
+//                          EXPORTS
+//=============================================================
+
+// export the request handlers to be used in the routes
 module.exports = {
     getAllContacts,
     deleteAllContacts,

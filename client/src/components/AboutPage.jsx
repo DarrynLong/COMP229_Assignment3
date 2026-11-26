@@ -1,10 +1,20 @@
-/*
-    Author: Darryn Long
-    Date: 09/27/2026
-    About Page
-*/
+// AboutPage.jsx - about page with a headshot, a short bio, and a resume download
+// Author: Darryn
+// Centennial College - Fall 2026
+
+//=============================================================
+//                          IMPORTS
+//=============================================================
+
+// import the shared page heading
 import PageIntro from "./PageIntro";
 
+
+//=============================================================
+//                         COMPONENT
+//=============================================================
+
+// render the about page
 export default function AboutPage() {
   return (
     <>

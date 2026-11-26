@@ -1,13 +1,21 @@
-/*
-    Author: Darryn Long
-    Date: 09/27/2026
-    Services Page
-*/
+// ServicesPage.jsx - services page with the list of offered services
+// Author: Darryn
+// Centennial College - Fall 2026
 
+//=============================================================
+//                          IMPORTS
+//=============================================================
+
+// import the shared page heading & the service data
 import PageIntro from "./PageIntro";
 import { services } from "../data/portfolioData";
 
-// Service entries / service data are kept in portfolioData.js
+
+//=============================================================
+//                         COMPONENT
+//=============================================================
+
+// render the services page with one entry for each service in portfolioData.js
 export default function ServicesPage() {
   return (
     <>

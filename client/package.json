@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"vite\" \"nodemon ../server.js\"",
+    "dev": "concurrently \"vite\" \"nodemon --watch ../backend ../backend/server.js\"",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"

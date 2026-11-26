@@ -6,13 +6,13 @@
 //                          IMPORTS
 //=============================================================
 
-// import express & create router & import controllers
+// import express, create the router & import the auth middleware
 const express = require('express');
 const router = express.Router();
-const requireAuth = require('../middleware/require_auth');
+const { requireAuth, requireAdmin } = require('../middleware/require_auth');
 
-// import contact controller
-const { 
+// import the contact controller
+const {
     getAllContacts,
     deleteAllContacts,
     getContact,
@@ -23,30 +23,31 @@ const {
 
 
 //=============================================================
-//                      CONTACT ROUTES
+//                       CONTACT ROUTES
 //=============================================================
 
-// GET all contacts
-router.get('/', getAllContacts);
+// GET all contacts (admin only)
+router.get('/', requireAuth, requireAdmin, getAllContacts);
 
-// GET a single contact
-router.get('/:id', getContact);
+// GET a single contact (admin only)
+router.get('/:id', requireAuth, requireAdmin, getContact);
 
-// POST a new contact
+// POST a new contact (any signed-in user)
 router.post('/', requireAuth, createContact);
 
-// DELETE all contacts
-router.delete('/', requireAuth, deleteAllContacts);
+// DELETE all contacts (admin only)
+router.delete('/', requireAuth, requireAdmin, deleteAllContacts);
 
-// DELETE a contact
-router.delete('/:id', requireAuth, deleteContact);
+// DELETE a contact (admin only)
+router.delete('/:id', requireAuth, requireAdmin, deleteContact);
 
-// Update a contact
-router.put('/:id', requireAuth, updateContact);
+// PUT updates to a contact (admin only)
+router.put('/:id', requireAuth, requireAdmin, updateContact);
+
 
 //=============================================================
-//                          EXPORT
+//                          EXPORTS
 //=============================================================
 
-//export the router
+// export the router
 module.exports = router;

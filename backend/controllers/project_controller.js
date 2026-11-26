@@ -6,7 +6,7 @@
 //                          IMPORTS
 //=============================================================
 
-// import the project model
+// import the project model & mongoose
 const Project = require('../models/project_model');
 const mongoose = require('mongoose');
 
@@ -15,7 +15,7 @@ const mongoose = require('mongoose');
 //                      REQUEST HANDLERS
 //=============================================================
 
-// GET all projects
+// get all projects, most recent completion date first
 const getAllProjects = async (req, res) => {
     try {
         const projects = await Project.find({}).sort({ completion: -1 });
@@ -38,16 +38,21 @@ const deleteAllProjects = async (req, res) => {
     }
 };
 
-// GET a single project
+// get a single project
 const getProject = async (req, res) => {
+
+    // destructure the request params to get the project id
     const { id } = req.params;
 
+    // check if the id is a valid mongoose ObjectId
     if (!mongoose.Types.ObjectId.isValid(id)) {
         return res.status(404).json({ error: 'Project not found' });
     }
 
+    // find the project by id
     const project = await Project.findById(id);
 
+    // check if the project exists
     if (!project) {
         return res.status(404).json({ error: 'Project not found' });
     }
@@ -57,8 +62,11 @@ const getProject = async (req, res) => {
 
 // create a new project
 const createProject = async (req, res) => {
-    const { title, firstname, lastname, email, completion, description } = req.body;
 
+    // destructure the request body to get the project details
+    const { title, firstname, lastname, email, completion, current, description, type, image } = req.body;
+
+    // create the new project document in the database
     try {
         const newProject = await Project.create({
             title,
@@ -66,9 +74,12 @@ const createProject = async (req, res) => {
             lastname,
             email,
             completion,
-            description
+            current,
+            description,
+            type,
+            image
         });
-        res.status(200).json(newProject);
+        res.status(201).json(newProject);
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
@@ -76,14 +87,19 @@ const createProject = async (req, res) => {
 
 // delete a project
 const deleteProject = async (req, res) => {
+
+    // destructure the request params to get the project id
     const { id } = req.params;
 
+    // check if the id is a valid mongoose ObjectId
     if (!mongoose.Types.ObjectId.isValid(id)) {
         return res.status(404).json({ error: 'Project not found' });
     }
 
+    // find the project by id and delete it
     const project = await Project.findOneAndDelete({ _id: id });
 
+    // check if the project exists
     if (!project) {
         return res.status(404).json({ error: 'Project not found' });
     }
@@ -93,18 +109,23 @@ const deleteProject = async (req, res) => {
 
 // update a project
 const updateProject = async (req, res) => {
+
+    // destructure the request params to get the project id
     const { id } = req.params;
 
+    // check if the id is a valid mongoose ObjectId
     if (!mongoose.Types.ObjectId.isValid(id)) {
         return res.status(404).json({ error: 'Project not found' });
     }
 
+    // find the project by id and update it
     const project = await Project.findOneAndUpdate(
         { _id: id },
         { ...req.body },
-        { new: true }
+        { returnDocument: 'after', runValidators: true }
     );
 
+    // check if the project exists
     if (!project) {
         return res.status(404).json({ error: 'Project not found' });
     }
@@ -112,6 +133,12 @@ const updateProject = async (req, res) => {
     res.status(200).json(project);
 };
 
+
+//=============================================================
+//                          EXPORTS
+//=============================================================
+
+// export the request handlers to be used in the routes
 module.exports = {
     getAllProjects,
     deleteAllProjects,

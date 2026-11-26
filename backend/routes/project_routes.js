@@ -6,12 +6,12 @@
 //                          IMPORTS
 //=============================================================
 
-// import express & create router & import controllers
+// import express, create the router & import the auth middleware
 const express = require('express');
 const router = express.Router();
-const requireAuth = require('../middleware/require_auth');
+const { requireAuth, requireAdmin } = require('../middleware/require_auth');
 
-// import project controller
+// import the project controller
 const {
     getAllProjects,
     deleteAllProjects,
@@ -23,30 +23,30 @@ const {
 
 
 //=============================================================
-//                      PROJECT ROUTES
+//                       PROJECT ROUTES
 //=============================================================
 
-// GET all projects
-router.get('/', getAllProjects);
+// GET all projects (any signed-in user)
+router.get('/', requireAuth, getAllProjects);
 
-// GET a single project
-router.get('/:id', getProject);
+// GET a single project (any signed-in user)
+router.get('/:id', requireAuth, getProject);
 
-// POST a new project
-router.post('/', requireAuth, createProject);
+// POST a new project (admin only)
+router.post('/', requireAuth, requireAdmin, createProject);
 
-// DELETE all projects
-router.delete('/', requireAuth, deleteAllProjects);
+// DELETE all projects (admin only)
+router.delete('/', requireAuth, requireAdmin, deleteAllProjects);
 
-// DELETE a project
-router.delete('/:id', requireAuth, deleteProject);
+// DELETE a project (admin only)
+router.delete('/:id', requireAuth, requireAdmin, deleteProject);
 
-// Update a project
-router.put('/:id', requireAuth, updateProject);
+// PUT updates to a project (admin only)
+router.put('/:id', requireAuth, requireAdmin, updateProject);
 
 
 //=============================================================
-//                          EXPORT
+//                          EXPORTS
 //=============================================================
 
 // export the router

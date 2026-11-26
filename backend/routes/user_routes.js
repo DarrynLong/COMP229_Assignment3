@@ -6,23 +6,19 @@
 //                          IMPORTS
 //=============================================================
 
-// import express & create router & import controllers
+// import express, create the router & import the auth middleware
 const express = require('express');
 const router = express.Router();
-const requireAuth = require('../middleware/require_auth');
+const { requireAuth, requireAdmin } = require('../middleware/require_auth');
 
-// import user controller
+// import the user controller
 const {
     getAllUsers,
     deleteAllUsers,
     getUser,
     createUser,
     deleteUser,
-    updateUser,
-    signupUser,
-    signinUser,
-    signoutUser,
-    getCurrentUser
+    updateUser
 } = require('../controllers/user_controller');
 
 
@@ -30,33 +26,30 @@ const {
 //                        USER ROUTES
 //=============================================================
 
-// register, authenticate, and sign out users
-router.post('/signup', signupUser);
-router.post('/signin', signinUser);
-router.post('/signout', requireAuth, signoutUser);
-router.get('/me', requireAuth, getCurrentUser);
+// require a signed-in admin for every user route below
+router.use(requireAuth, requireAdmin);
 
 // GET all users
-router.get('/', requireAuth, getAllUsers);
+router.get('/', getAllUsers);
 
 // GET a single user
-router.get('/:id', requireAuth, getUser);
+router.get('/:id', getUser);
 
 // POST a new user
-router.post('/', requireAuth, createUser);
+router.post('/', createUser);
 
 // DELETE all users
-router.delete('/', requireAuth, deleteAllUsers);
+router.delete('/', deleteAllUsers);
 
 // DELETE a user
-router.delete('/:id', requireAuth, deleteUser);
+router.delete('/:id', deleteUser);
 
-// Update a user
-router.put('/:id', requireAuth, updateUser);
+// PUT updates to a user
+router.put('/:id', updateUser);
 
 
 //=============================================================
-//                          EXPORT
+//                          EXPORTS
 //=============================================================
 
 // export the router

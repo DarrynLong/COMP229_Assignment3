@@ -1,8 +1,12 @@
+/* App.css - layout and component styles for every page */
+/* Author: Darryn */
+/* Centennial College - Fall 2026 */
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-/* ==========================================================================
-                               Design Variables
-   ========================================================================== */
+/*=============================================================
+                        DESIGN VARIABLES
+=============================================================*/
 
 /*:root {
   --ink: #202827;
@@ -15,9 +19,9 @@
   --mono: 'DM Mono', monospace;
 }*/
 
-/* ==========================================================================
-                                 Base & Reset
-   ========================================================================== */
+/*=============================================================
+                          BASE & RESET
+=============================================================*/
 
 * {
   box-sizing: border-box;
@@ -41,9 +45,9 @@ textarea {
   font: inherit;
 }
 
-/* ==========================================================================
-                        Layout Shell & Typography Globals
-   ========================================================================== */
+/*=============================================================
+               LAYOUT SHELL & TYPOGRAPHY GLOBALS
+=============================================================*/
 
 .site-shell {
   max-width: 1280px;
@@ -96,9 +100,9 @@ p {
   font-size: 14px;
 }
 
-/* ==========================================================================
-                            Header & Navigation
-   ========================================================================== */
+/*=============================================================
+                      HEADER & NAVIGATION
+=============================================================*/
 
 .site-header {
   min-height: 92px;
@@ -202,9 +206,9 @@ p {
   outline-offset: 4px;
 }
 
-/* ==========================================================================
-                                Buttons & Links
-   ========================================================================== */
+/*=============================================================
+                        BUTTONS & LINKS
+=============================================================*/
 
 .button-row {
   display: flex;
@@ -271,9 +275,9 @@ p {
   margin-left: 8px;
 }
 
-/* ==========================================================================
-                              Sections & Components
-   ========================================================================== */
+/*=============================================================
+                     SECTIONS & COMPONENTS
+=============================================================*/
 
 /* Hero Section */
 .hero {
@@ -380,7 +384,7 @@ p {
   overflow: visible;
 }
 
-/* Lime square behind the portrait */
+/* Accent square behind the portrait */
 .portrait-placeholder::before {
   content: "";
   position: absolute;
@@ -547,7 +551,7 @@ p {
   overflow: visible;
 }
 
-/* Lime accent behind the dark panel */
+/* Accent block behind the dark panel */
 .contact-panel-wrapper::before {
   content: "";
   position: absolute;
@@ -671,9 +675,97 @@ footer {
   text-transform: uppercase;
 }
 
-/* ==========================================================================
-                                Media Queries
-   ========================================================================== */
+/*=============================================================
+                 LOGIN, UPDATE & MESSAGES PAGES
+=============================================================*/
+
+.nav-links button {
+  padding: 11px 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #d9dfd7;
+  font: 13px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.nav-links button:hover {
+  color: var(--ink);
+  background: var(--blue);
+}
+
+.narrow-section {
+  max-width: 620px;
+  padding-bottom: 9vw;
+}
+
+.update-form {
+  margin-top: 30px;
+}
+
+.contact-form select {
+  padding: 13px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+.button-ghost {
+  margin-top: 12px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+.button-ghost:hover {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: var(--paper);
+}
+
+.small-note {
+  color: var(--muted);
+  font: 13px var(--mono);
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--coral);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.contact-form .checkbox-label {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--coral);
+}
+
+.keep-lines {
+  white-space: pre-line;
+}
+
+/*=============================================================
+                         MEDIA QUERIES
+=============================================================*/
 
 @media (max-width: 900px) {
   .site-header {

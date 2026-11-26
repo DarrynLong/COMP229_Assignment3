@@ -12,7 +12,7 @@ const Schema = mongoose.Schema;
 
 
 //=============================================================
-//                         SCHEMA
+//                           SCHEMA
 //=============================================================
 
 // create a schema for the contact collection
@@ -27,11 +27,17 @@ const contactSchema = new Schema({
     },
     email: {
         type: String,
-        required: true,
-        unique: true
+        required: true
+    },
+    phone: {
+        type: String
+    },
+    message: {
+        type: String
     }
 }, {
-    collection: 'contacts'
+    collection: 'contacts',
+    timestamps: true
 }); 
 
 

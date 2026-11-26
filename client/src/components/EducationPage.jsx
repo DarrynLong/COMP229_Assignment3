@@ -1,42 +1,54 @@
-/*
-    Author: Darryn Long
-    Date: 09/27/2026
-    Education Page
-*/
-import PageIntro from "./PageIntro";
+// EducationPage.jsx - education page with a timeline loaded from the database
+// Author: Darryn
+// Centennial College - Fall 2026
 
+//=============================================================
+//                          IMPORTS
+//=============================================================
+
+// import the React hooks, the shared page heading & the API helper
+import { useEffect, useState } from "react";
+import PageIntro from "./PageIntro";
+import { apiRequest } from "../AuthContext";
+
+
+//=============================================================
+//                         COMPONENT
+//=============================================================
+
+// build the timeline label: "Current", "Expected 2028" for a future date, otherwise the year
+function yearLabel(education) {
+  if (education.current) return "Current";
+  const completion = new Date(education.completion);
+  const year = completion.getUTCFullYear();
+  return completion > new Date() ? `Expected ${year}` : year;
+}
+
+// render the education page
 export default function EducationPage() {
+  const [educations, setEducations] = useState([]);
+  const [error, setError] = useState("");
+
+  // load the education entries when the page opens
+  useEffect(() => {
+    apiRequest("/api/educations").then(setEducations).catch((err) => setError(err.message));
+  }, []);
+
   return (
     <>
       <PageIntro eyebrow="Education" title={<>Always learning.<br/>Always making.</>} copy="In pursuit of knowledge and the joy of creation." />
+      {error && <p className="small-note">{error}</p>}
       <section className="timeline">
-        
-        <article><span className="timeline-year">[ 2025 - Current ]</span>
+        {educations.map((education) => (
+          <article key={education._id}>
+            <span className="timeline-year">[ {yearLabel(education)} ]</span>
             <div>
-                <h2>Game Programming</h2>
-                <p>Centennial College · Toronto, ON · Advanced Diploma GPA: 4.4 / 4.5</p>
-                <p className="muted">I'm currently studying Game Programming with a focus on software development, interactive systems, and game technology. My studies have covered programming, object-oriented design, databases, operating systems, game development, and 2D/3D production.</p>
-                <br/><p><em>Relevant Coursework:</em></p>
-                <p className="muted">Object-Oriented Programming — C# / Java • Database Concepts — Oracle SQL • Unix / Linux Operating Systems<br/>Web Application Development • 2D & 3D Game Development — Unity • 2D & 3D Asset Production — Blender / GIMP</p>
+              <h2>{education.title}</h2>
+              <p>{education.place} · {education.credential}</p>
+              <p className="muted keep-lines">{education.description}</p>
             </div>
-        </article>
-
-        <article><span className="timeline-year">[ 2015 - 2016 ]</span>
-            <div><h2>Art Fundamentals</h2>
-            <p>Sheridan College · Oakville, ON</p>
-            <p className="muted">Before moving into programming, I studied the fundamentals of visual art and design. This gave me a foundation in drawing, painting, colour theory, 2D and 3D design, and visual composition.</p>
-            <br/><p><em>Areas of Study:</em></p>
-            <p className="muted">Drawing • Painting • Colour Theory • 2D & 3D Design • Sculpture • Visual Composition</p>
-            </div>
-        </article>
-
-        <article><span className="timeline-year">[ 2024 ]</span>
-            <div><h2>Introduction to Cybersecurity</h2>
-            <p>EC-Council</p>
-            <p className="muted">Foundational cybersecurity training covering security concepts, threats, risk awareness, and defensive practices.</p>
-            </div>
-        </article>
-        
+          </article>
+        ))}
       </section>
     </>
   );

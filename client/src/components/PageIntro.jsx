@@ -1,10 +1,12 @@
-/*
-    Author: Darryn Long
-    Date: 09/27/2026
-    Page Intro Component
-*/
+// PageIntro.jsx - shared heading component used at the top of each page
+// Author: Darryn
+// Centennial College - Fall 2026
 
-// Shared heading used by the other pages
+//=============================================================
+//                         COMPONENT
+//=============================================================
+
+// render the eyebrow label, title, and intro copy for a page
 export default function PageIntro({ eyebrow, title, copy }) {
   return (
     <section className="page-intro">

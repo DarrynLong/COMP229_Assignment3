@@ -6,12 +6,12 @@
 //                          IMPORTS
 //=============================================================
 
-// import express & create router & import controllers
+// import express, create the router & import the auth middleware
 const express = require('express');
 const router = express.Router();
-const requireAuth = require('../middleware/require_auth');
+const { requireAuth, requireAdmin } = require('../middleware/require_auth');
 
-// import education controller
+// import the education controller
 const {
     getAllEducations,
     deleteAllEducations,
@@ -23,30 +23,30 @@ const {
 
 
 //=============================================================
-//                     EDUCATION ROUTES
+//                      EDUCATION ROUTES
 //=============================================================
 
-// GET all educations
-router.get('/', getAllEducations);
+// GET all educations (any signed-in user)
+router.get('/', requireAuth, getAllEducations);
 
-// GET a single education
-router.get('/:id', getEducation);
+// GET a single education (any signed-in user)
+router.get('/:id', requireAuth, getEducation);
 
-// POST a new education
-router.post('/', requireAuth, createEducation);
+// POST a new education (admin only)
+router.post('/', requireAuth, requireAdmin, createEducation);
 
-// DELETE all educations
-router.delete('/', requireAuth, deleteAllEducations);
+// DELETE all educations (admin only)
+router.delete('/', requireAuth, requireAdmin, deleteAllEducations);
 
-// DELETE an education
-router.delete('/:id', requireAuth, deleteEducation);
+// DELETE an education (admin only)
+router.delete('/:id', requireAuth, requireAdmin, deleteEducation);
 
-// Update an education
-router.put('/:id', requireAuth, updateEducation);
+// PUT updates to an education (admin only)
+router.put('/:id', requireAuth, requireAdmin, updateEducation);
 
 
 //=============================================================
-//                          EXPORT
+//                          EXPORTS
 //=============================================================
 
 // export the router

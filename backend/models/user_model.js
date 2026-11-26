@@ -12,7 +12,7 @@ const Schema = mongoose.Schema;
 
 
 //=============================================================
-//                         SCHEMA
+//                           SCHEMA
 //=============================================================
 
 // create a schema for the user collection
@@ -30,6 +30,11 @@ const userSchema = new Schema({
         type: String,
         required: true,
         select: false
+    },
+    role: {
+        type: String,
+        enum: ['user', 'admin'],
+        default: 'user'
     },
     created: {
         type: Date,

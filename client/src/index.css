@@ -1,4 +1,11 @@
-/* Global defaults shared by every page. Component and layout styles live in App.css. */
+/* index.css - global defaults and design variables shared by every page */
+/* Author: Darryn */
+/* Centennial College - Fall 2026 */
+
+/*=============================================================
+                        GLOBAL DEFAULTS
+=============================================================*/
+
 :root {
   --ink: #202827;
   --muted: #66706b;
